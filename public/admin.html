@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin | Avulso</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <a href="index.html" class="logo">AVULSO</a>
+        <span class="titulo-admin">Painel do administrador</span>
+        <div class="area-conta" id="area-admin"></div>
+    </header>
+
+    <main class="admin">
+        <!-- Aparece quando não há admin logado -->
+        <section id="admin-login" class="oculto">
+            <form id="form-admin-login" class="formulario">
+                <h3>Entrar como administrador</h3>
+                <label for="adm-email">E-mail</label>
+                <input type="email" id="adm-email" required>
+                <label for="adm-senha">Senha</label>
+                <input type="password" id="adm-senha" required>
+                <button type="submit" class="botao">Entrar</button>
+                <p class="aviso-form" id="adm-aviso"></p>
+            </form>
+        </section>
+
+        <!-- Painel (só para admin) -->
+        <section id="admin-painel" class="oculto">
+            <div class="abas">
+                <button type="button" class="aba ativa" data-aba="pedidos">Pedidos</button>
+                <button type="button" class="aba" data-aba="produtos">Produtos</button>
+                <button type="button" class="aba" data-aba="usuarios">Usuários</button>
+            </div>
+
+            <div id="aba-pedidos" class="painel-aba">
+                <div class="barra-filtro">
+                    <label for="filtro-status">Filtrar por status:</label>
+                    <select id="filtro-status">
+                        <option value="">Todos</option>
+                        <option value="novo">Novo</option>
+                        <option value="em_preparo">Em preparo</option>
+                        <option value="enviado">Enviado</option>
+                        <option value="entregue">Entregue</option>
+                        <option value="cancelado">Cancelado</option>
+                    </select>
+                </div>
+                <div class="tabela-rolagem"><table id="tabela-pedidos"></table></div>
+            </div>
+
+            <div id="aba-produtos" class="painel-aba oculto">
+                <button type="button" class="botao" id="novo-produto">+ Novo produto</button>
+                <div class="tabela-rolagem"><table id="tabela-produtos"></table></div>
+            </div>
+
+            <div id="aba-usuarios" class="painel-aba oculto">
+                <div class="tabela-rolagem"><table id="tabela-usuarios"></table></div>
+            </div>
+        </section>
+
+        <p id="admin-msg" class="aviso-form"></p>
+    </main>
+
+    <!-- Formulário de produto (criar / editar) -->
+    <dialog id="dialogo-produto" class="dialogo">
+        <form id="form-produto" class="formulario">
+            <h3 id="titulo-produto">Produto</h3>
+            <label for="prod-nome">Nome</label>
+            <input type="text" id="prod-nome" maxlength="100" required>
+            <label for="prod-descricao">Descrição</label>
+            <textarea id="prod-descricao" rows="3"></textarea>
+            <label for="prod-preco">Preço (R$)</label>
+            <input type="number" id="prod-preco" step="0.01" min="0" required>
+            <label for="prod-imagem">Imagem (ex.: img/camiseta.jpg ou link https)</label>
+            <input type="text" id="prod-imagem">
+            <label class="check"><input type="checkbox" id="prod-ativo" checked> Aparece no site</label>
+            <button type="submit" class="botao">Salvar</button>
+            <p class="aviso-form" id="prod-aviso"></p>
+        </form>
+        <button type="button" class="link-botao" id="fechar-produto">Cancelar</button>
+    </dialog>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

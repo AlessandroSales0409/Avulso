@@ -495,3 +495,83 @@ ul {
       height: 70vh;
    }
 }
+
+/* PARTE 3: conta, painel admin e banco de dados */
+
+.oculto { display: none; }
+
+.area-conta { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.area-conta .ola { color: var(--cor-texto-suave); font-size: 0.9rem; }
+.titulo-admin { margin-left: 20px; color: var(--cor-texto-suave); font-size: 0.9rem; }
+
+.botao-pequeno { padding: 6px 14px; font-size: 0.85rem; }
+.botao-claro { background-color: #333333; }
+.botao-claro:hover { background-color: #4a4a4a; }
+.botao-perigo { background-color: #b3261e; }
+.botao-perigo:hover { background-color: #8c1d18; }
+.botao:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.dialogo {
+    margin: auto;
+    padding: 24px;
+    width: min(420px, 92vw);
+    background-color: var(--cor-fundo-card);
+    color: var(--cor-texto);
+    border: 2px solid var(--cor-destaque);
+    border-radius: var(--raio-borda);
+}
+.dialogo::backdrop { background: rgba(0, 0, 0, 0.7); }
+.dialogo h3 { margin-bottom: 12px; text-transform: uppercase; }
+
+.link-botao {
+    background: none; border: none; color: var(--cor-destaque);
+    cursor: pointer; text-decoration: underline; font-size: 0.9rem; margin-top: 12px;
+}
+
+.aviso-form { color: #ff8a80; min-height: 1.4em; margin-top: 8px; }
+
+/* Lista "Meus pedidos" da conta */
+#meus-pedidos-conta { margin-bottom: 30px; display: grid; gap: 14px; }
+.pedido-conta {
+    background-color: var(--cor-fundo-card);
+    border-radius: var(--raio-borda);
+    padding: 16px;
+}
+.pedido-conta-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.pedido-conta small { color: var(--cor-texto-suave); }
+.pedido-conta textarea { width: 100%; padding: 8px; background: #111; color: var(--cor-texto); border: 1px solid #444; border-radius: 6px; }
+.acoes { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+.etiqueta { padding: 2px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; background: #444; }
+.status-novo { background: #1f6feb; }
+.status-em_preparo { background: #9a6700; }
+.status-enviado { background: #8250df; }
+.status-entregue { background: #1a7f37; }
+.status-cancelado { background: #b3261e; }
+
+/* Painel admin */
+.admin { max-width: 1200px; margin: 0 auto; padding: 30px 20px 60px; }
+.admin .formulario { max-width: 420px; margin: 40px auto; }
+.abas { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid #333; }
+.aba {
+    padding: 10px 22px; background: none; border: none; color: var(--cor-texto-suave);
+    font-weight: bold; text-transform: uppercase; cursor: pointer; border-bottom: 3px solid transparent;
+}
+.aba.ativa { color: var(--cor-destaque); border-bottom-color: var(--cor-destaque); }
+.barra-filtro { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+.barra-filtro select, .admin td select {
+    padding: 6px; background: #111; color: var(--cor-texto); border: 1px solid #444; border-radius: 6px;
+}
+.tabela-rolagem { overflow-x: auto; margin-top: 14px; }
+.admin table { width: 100%; border-collapse: collapse; background: var(--cor-fundo-card); }
+.admin th, .admin td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #2c2c2c; vertical-align: top; }
+.admin th { background: #000; color: var(--cor-destaque); text-transform: uppercase; font-size: 0.8rem; }
+.admin small { color: var(--cor-texto-suave); }
+.admin .mini { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; }
+.check { display: flex; align-items: center; gap: 8px; }
+.check input { width: auto; }
+
+@media (max-width: 700px) {
+    .cabecalho { flex-wrap: wrap; padding: 12px 16px; }
+    .area-conta { margin-left: 0; }
+}

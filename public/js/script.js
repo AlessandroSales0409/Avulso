@@ -7,6 +7,9 @@ const campoAssunto = document.getElementById("assunto");
 const campoMensagem = document.getElementById("mensagem");
 const retorno = document.getElementById("mensagem-retorno");
 
+// Produto escolhido em "Tenho interesse" (vai junto com o pedido para o banco).
+let produtoSelecionadoId = null;
+
 // Mostra o aviso embaixo do formulário. tipo = "sucesso" ou "erro".
 function mostrarRetorno(texto, tipo) {
   retorno.textContent = texto;
@@ -42,7 +45,7 @@ formulario.addEventListener("submit", async function (evento) {
     const resposta = await fetch("/api/pedidos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nome: nome, email: email, pedido: mensagem }),
+      body: JSON.stringify({ nome: nome, email: email, pedido: mensagem, produto_id: produtoSelecionadoId }),
     });
     const dados = await resposta.json();
     if (!resposta.ok) throw new Error(dados.erro || "Erro " + resposta.status);
@@ -53,23 +56,86 @@ formulario.addEventListener("submit", async function (evento) {
       "sucesso"
     );
     formulario.reset();
+    produtoSelecionadoId = null;
+    document.dispatchEvent(new Event("pedido-criado")); // a lista "Meus pedidos" se atualiza
   } catch (erro) {
     mostrarRetorno("Não foi possível registrar o pedido agora. (" + erro.message + ")", "erro");
   }
 });
 
-// Botões "Tenho interesse": preenchem o formulário com o produto escolhido.
-const botoesInteresse = document.querySelectorAll(".cartao-produto .botao");
+// ---------- Produtos: vêm do banco de dados (GET /api/produtos) ----------
+const gradeProdutos = document.getElementById("grade-produtos");
 
-botoesInteresse.forEach(function (botao) {
-  botao.addEventListener("click", function () {
-    const cartao = botao.closest(".cartao-produto");
-    const produto = cartao.querySelector("h3").textContent;
+function formatarPreco(valor) {
+  return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
 
-    campoAssunto.value = "pedido";
-    campoMensagem.value = "Tenho interesse no produto: " + produto + ".";
-  });
+function criarCartaoProduto(produto) {
+  const cartao = document.createElement("article");
+  cartao.className = "cartao-produto";
+  cartao.dataset.id = produto.id;
+
+  if (produto.imagem) {
+    const imagem = document.createElement("img");
+    imagem.src = produto.imagem;
+    imagem.alt = produto.nome;
+    cartao.appendChild(imagem);
+  }
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = produto.nome;
+
+  const descricao = document.createElement("p");
+  descricao.textContent = produto.descricao;
+
+  const preco = document.createElement("span");
+  preco.className = "preco";
+  preco.textContent = formatarPreco(produto.preco);
+
+  const botao = document.createElement("a");
+  botao.href = "#contato";
+  botao.className = "botao";
+  botao.textContent = "Tenho interesse";
+
+  cartao.append(titulo, descricao, preco, botao);
+  return cartao;
+}
+
+async function carregarProdutos() {
+  try {
+    const resposta = await fetch("/api/produtos");
+    if (!resposta.ok) throw new Error("Erro " + resposta.status);
+    const produtos = await resposta.json();
+
+    gradeProdutos.replaceChildren();
+    if (produtos.length === 0) {
+      gradeProdutos.textContent = "Nenhum produto disponível no momento.";
+      return;
+    }
+    produtos.forEach(function (produto) {
+      gradeProdutos.appendChild(criarCartaoProduto(produto));
+    });
+  } catch (erro) {
+    gradeProdutos.textContent = "Não foi possível carregar os produtos agora.";
+    console.error(erro);
+  }
+}
+
+// Botões "Tenho interesse": como os cards são criados pelo JavaScript,
+// escutamos o clique na grade inteira.
+gradeProdutos.addEventListener("click", function (evento) {
+  const botao = evento.target.closest(".botao");
+  if (!botao) return;
+
+  const cartao = botao.closest(".cartao-produto");
+  const produto = cartao.querySelector("h3").textContent;
+
+  produtoSelecionadoId = Number(cartao.dataset.id);
+  campoAssunto.value = "pedido";
+  campoMensagem.value = "Tenho interesse no produto: " + produto + ".";
 });
+
+carregarProdutos();
 
 // ---------- Meus pedidos: consulta pelo código ----------
 const formularioPedidos = document.getElementById("formulario-pedido");
@@ -85,6 +151,14 @@ function mostrarAviso(texto, tipo) {
   resultadoPedido.appendChild(paragrafo);
 }
 
+const NOMES_STATUS = {
+  novo: "Novo",
+  em_preparo: "Em preparo",
+  enviado: "Enviado",
+  entregue: "Entregue",
+  cancelado: "Cancelado",
+};
+
 // Mostra os dados do pedido encontrado.
 function mostrarPedido(pedido) {
   resultadoPedido.replaceChildren();
@@ -94,7 +168,8 @@ function mostrarPedido(pedido) {
     ["Código", pedido.codigo],
     ["Nome", pedido.nome],
     ["Pedido", pedido.pedido],
-    ["Data", pedido.data],
+    ["Status", NOMES_STATUS[pedido.status] || pedido.status],
+    ["Data", new Date(pedido.criado_em).toLocaleString("pt-BR")],
   ];
 
   linhas.forEach(function (linha) {

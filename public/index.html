@@ -21,6 +21,8 @@
                 <li><a href="#contato">Contato</a></li>
             </ul>
         </nav>
+
+        <div id="area-conta" class="area-conta"></div>
     </header>
 
     <main>
@@ -66,62 +68,17 @@
             <h2>Nossos produtos</h2>
 
             <!-- Cards de produtos (serão feitos com display:grid) -->
-            <div class="grade-produtos">
-
-                <article class="cartao-produto">
-                    <img src="img/camiseta.jpg" alt="Camiseta oversized preta">
-                    <h3>Camiseta Oversized</h3>
-                    <p>Algodão pesado, modelagem larga.</p>
-                    <span class="preco">R$ 89,90</span>
-                    <a href="#contato" class="botao">Tenho interesse</a>
-                </article>
-
-                <article class="cartao-produto">
-                    <img src="img/moletom.jpg" alt="Moletom com capuz cinza">
-                    <h3>Moletom Capuz</h3>
-                    <p>Felpado por dentro, bolso canguru.</p>
-                    <span class="preco">R$ 159,90</span>
-                    <a href="#contato" class="botao">Tenho interesse</a>
-                </article>
-
-                <article class="cartao-produto">
-                    <img src="img/bone.jpg" alt="Boné aba reta preto">
-                    <h3>Boné Aba Reta</h3>
-                    <p>Ajuste traseiro, logo bordada.</p>
-                    <span class="preco">R$ 59,90</span>
-                    <a href="#contato" class="botao">Tenho interesse</a>
-                </article>
-
-                <article class="cartao-produto">
-                    <img src="img/calca.jpg" alt="Calça cargo bege">
-                    <h3>Calça Cargo</h3>
-                    <p>Vários bolsos, caimento solto.</p>
-                    <span class="preco">R$ 139,90</span>
-                    <a href="#contato" class="botao">Tenho interesse</a>
-                </article>
-
-                <article class="cartao-produto">
-                    <img src="img/jaqueta.jpg" alt="Jaqueta corta-vento">
-                    <h3>Jaqueta Corta-vento</h3>
-                    <p>Leve, ideal para dias de chuva.</p>
-                    <span class="preco">R$ 199,90</span>
-                    <a href="#contato" class="botao">Tenho interesse</a>
-                </article>
-
-                <article class="cartao-produto">
-                    <img src="img/bermuda.jpg" alt="Bermuda jeans larga">
-                    <h3>Bermuda Jeans</h3>
-                    <p>Corte largo, lavagem clara.</p>
-                    <span class="preco">R$ 99,90</span>
-                    <a href="#contato" class="botao">Tenho interesse</a>
-                </article>
-
+            <div class="grade-produtos" id="grade-produtos">
+                <p>Carregando produtos...</p>
             </div>
         </section>
 
                      <!-- SEÇÃO MEUS PEDIDOS -->
         <section id="pedidos" class="secao">
             <h2>Meus pedidos</h2>
+
+            <div id="meus-pedidos-conta"></div>
+
             <p>Digite o código do seu pedido para acompanhar os detalhes.</p>
 
             <form id="formulario-pedido" class="formulario">
@@ -185,6 +142,35 @@
         <p>&copy; 2026 Avulso Streetwear. Projeto acadêmico.</p>
     </footer>
 
+    <!-- LOGIN / CADASTRO -->
+    <dialog id="dialogo-conta" class="dialogo">
+        <form id="form-login" class="formulario">
+            <h3>Entrar</h3>
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" autocomplete="email" required>
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" autocomplete="current-password" required>
+            <button type="submit" class="botao">Entrar</button>
+            <p class="aviso-form" id="login-aviso"></p>
+            <button type="button" class="link-botao" id="ir-cadastro">Não tenho conta. Criar agora</button>
+        </form>
+
+        <form id="form-cadastro" class="formulario oculto">
+            <h3>Criar conta</h3>
+            <label for="cad-nome">Nome</label>
+            <input type="text" id="cad-nome" autocomplete="name" maxlength="100" required>
+            <label for="cad-email">E-mail</label>
+            <input type="email" id="cad-email" autocomplete="email" required>
+            <label for="cad-senha">Senha (mínimo 6 caracteres)</label>
+            <input type="password" id="cad-senha" autocomplete="new-password" minlength="6" required>
+            <button type="submit" class="botao">Criar conta</button>
+            <p class="aviso-form" id="cad-aviso"></p>
+            <button type="button" class="link-botao" id="ir-login">Já tenho conta. Entrar</button>
+        </form>
+
+        <button type="button" class="link-botao" id="fechar-dialogo">Fechar</button>
+    </dialog>
+
     <!-- CHAT (Kai) -->
     <div id="container-chat">
         <button type="button" id="botao-abrir-chat">Fale com o Kai</button>
@@ -206,6 +192,7 @@
 
     <!-- Scripts sempre no final do body -->
     <script src="js/script.js"></script>
+    <script src="js/conta.js"></script>
     <script src="js/chatbot.js"></script>
 
 </body>
