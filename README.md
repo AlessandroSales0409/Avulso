@@ -3,7 +3,7 @@
 Loja fictícia de roupas urbanas (streetwear) com **CRUD completo**, banco de dados **Neon (PostgreSQL)**, contas de cliente e administrador e um atendente virtual com IA chamado **Kai**. Projeto Final da disciplina de Banco de Dados (2º período, Tecnólogo em IA, Piauí Instituto de Tecnologia).
 
 - **GitHub:** https://github.com/AlessandroSales0409/Avulso
-- **Site no Render:** _(colar aqui o link do Render)_
+- **Site no Render:** _(https://avulso.onrender.com)_
 
 ## Integrantes
 
